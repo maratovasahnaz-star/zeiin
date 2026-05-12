@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>ROBO-QUEST 5.0</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap');
+
+        :root {
+            --neon-yellow: #ccff00;
+            --neon-blue: #00f2fe;
+            --neon-pink: #ff007f;
+            --neon-green: #39ff14;
+        }
+
+        body {
+            margin: 0;
+            background: #000;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-transform: uppercase;
+        }
+
+        .motto {
+            position: fixed;
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 20px var(--neon-green);
+            z-index: 100;
+            animation: pulse 1.5s infinite ease-in-out;
+            font-weight: 900;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .top-left { top: 30px; left: 30px; transform: rotate(-5deg); }
+        .top-right { top: 30px; right: 30px; transform: rotate(5deg); color: var(--neon-pink); text-shadow: 0 0 20px var(--neon-pink); }
+        .bottom-left { bottom: 30px; left: 30px; transform: rotate(5deg); color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue); }
+        .bottom-right { bottom: 30px; right: 30px; transform: rotate(-5deg); color: var(--neon-yellow); text-shadow: 0 0 20px var(--neon-yellow); }
+
+        .page {
+            display: none;
+            width: 90%;
+            max-width: 900px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .active { display: block; animation: zoomIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        h1 { font-size: 4rem; color: var(--neon-yellow); margin: 0; line-height: 1; text-shadow: 4px 4px #ff007f; }
+        p { font-size: 2.5rem; margin: 30px 0; line-height: 1.1; color: #fff; }
+
+        input {
+            background: white;
+            border: 8px solid var(--neon-blue);
+            padding: 25px;
+            color: black;
+            font-size: 2.5rem;
+            text-align: center;
+            border-radius: 30px;
+            width: 80%;
+            font-family: inherit;
+            font-weight: 900;
+        }
+
+        .btn {
+            background: var(--neon-pink);
+            color: white;
+            padding: 30px 60px;
+            font-size: 2.5rem;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #99004c;
+            transition: 0.1s;
+            margin: 10px;
+        }
+
+        .btn:active { transform: translateY(10px); box-shadow: none; }
+
+        #timer-box {
+            position: fixed;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%) rotate(-90deg);
+            font-size: 4rem;
+            color: white;
+            opacity: 0.3;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .robot-emoji { font-size: 10rem; display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="motto top-left">МҰҚИЯТ БОЛ!</div>
+    <div class="motto top-right">СЕН МЫҚТЫСЫҢ!</div>
+    <div class="motto bottom-left">ТЕК АЛҒА!</div>
+    <div class="motto bottom-right">ҚОЛЫҢНАН КЕЛЕДІ!</div>
+
+    <div id="timer-box">00:00</div>
+
+    <div id="page1" class="page active">
+        <h1>СӘЛЕМ, ҚОШ КЕЛДІҢ АҚЫЛДЫ ОҚУШЫМ!</h1>
+        <p>АТЫҢДЫ ЖАЗ ЖӘНЕ САЯХАТТЫ БАСТА:</p>
+        <input type="text" id="userName" placeholder="..." autocomplete="off">
+        <br>
+        <button class="btn" onclick="startApp()">АЛҒА!</button>
+    </div>
+
+    <div id="page2" class="page">
+        <span class="robot-emoji">🏠</span>
+        <h1>1. ТҰРМЫСТЫҚ</h1>
+        <p>ҮЙ ЖИНАЙДЫ, ТАМАҚ ПІСІРЕДІ, ШАҢ СОРҒЫШ БОЛАДЫ!</p>
+        <button class="btn" onclick="nextPage(3)">КЕЛЕСІ 👉</button>
+    </div>
+
+    <div id="page3" class="page">
+        <span class="robot-emoji">🏭</span>
+        <h1>2. ӨНЕРКӘСІП</h1>
+        <p>ЗАУЫТТА КӨЛІК ҚҰРАСТЫРАДЫ ЖӘНЕ АУЫР ЖҮК КӨТЕРЕДІ!</p>
+        <button class="btn" onclick="nextPage(4)">КЕЛЕСІ 👉</button>
+    </div>
+
+    <div id="page4" class="page">
+        <span class="robot-emoji">🩺</span>
+        <h1>3. МЕДИЦИНАЛЫҚ</h1>
+        <p>ДӘРІГЕРГЕ ОТА ЖАСАУҒА КӨМЕКТЕСЕДІ, АДАМДЫ ЕМДЕЙДІ!</p>
+        <button class="btn" onclick="nextPage(5)">КЕЛЕСІ 👉</button>
+    </div>
+
+    <div id="page5" class="page">
+        <span class="robot-emoji">🎖️</span>
+        <h1>4. ӘСКЕРИ</h1>
+        <p>ШЕКАРА КҮЗЕТЕДІ ЖӘНЕ ҚАУІПТІ ЖЕРЛЕРДІ ТЕКСЕРЕДІ!</p>
+        <button class="btn" onclick="nextPage(6)">КЕЛЕСІ 👉</button>
+    </div>
+
+    <div id="page6" class="page">
+        <span class="robot-emoji">🚀</span>
+        <h1>5. ҒАРЫШТЫҚ</h1>
+        <p>БАСҚА ПЛАНЕТАЛАРДЫ ЗЕРТТЕЙДІ (МЫСАЛЫ: МАРСХОД)!</p>
+        <button class="btn" onclick="nextPage(7)">СЫНАҚҚА ДАЙЫНМЫН! 🔥</button>
+    </div>
+
+    <div id="page7" class="page">
+        <h1>МИССИЯ №1</h1>
+        <p>ДӘРІГЕРГЕ ҚАЙ РОБОТ КӨМЕКТЕСЕДІ?</p>
+        <button class="btn" onclick="check(false)">ӘСКЕРИ</button>
+        <button class="btn" onclick="check(true, 8)">МЕДИЦИНАЛЫҚ</button>
+    </div>
+
+    <div id="page8" class="page">
+        <h1>МИССИЯ №2</h1>
+        <p>МАРСТЫ ЗЕРТТЕЙТІН ҚАЙ РОБОТ?</p>
+        <button class="btn" onclick="check(true, 9)">ҒАРЫШТЫҚ</button>
+        <button class="btn" onclick="check(false)">ТҰРМЫСТЫҚ</button>
+    </div>
+
+    <div id="page9" class="page">
+        <h1>МИССИЯ №3</h1>
+        <p>ШАҢ СОРҒЫШ ҚАЙ ТҮРГЕ ЖАТАДЫ?</p>
+        <button class="btn" onclick="check(false)">ӨНЕРКӘСІП</button>
+        <button class="btn" onclick="check(true, 10)">ТҰРМЫСТЫҚ</button>
+    </div>
+
+    <div id="page10" class="page">
+        <h1>МИССИЯ №4</h1>
+        <p>ЗАУЫТТА МАШИНА ЖАСАЙТЫН РОБОТ?</p>
+        <button class="btn" onclick="check(true, 11)">ӨНЕРКӘСІП</button>
+        <button class="btn" onclick="check(false)">ӘСКЕРИ</button>
+    </div>
+
+    <div id="page11" class="page">
+        <h1>МИССИЯ №5</h1>
+        <p>ҚАУІПТІ АЙМАҚТЫ КІМ КҮЗЕТЕДІ?</p>
+        <button class="btn" onclick="check(false)">ҒАРЫШТЫҚ</button>
+        <button class="btn" onclick="check(true, 'win')">ӘСКЕРИ</button>
+    </div>
+
+    <script>
+        let seconds = 0;
+        let timerStarted = false;
+
+        function startTimer() {
+            if (timerStarted) return;
+            timerStarted = true;
+            setInterval(() => {
+                seconds++;
+                let m = Math.floor(seconds / 60);
+                let s = seconds % 60;
+                document.getElementById('timer-box').innerText = 
+                    `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+            }, 1000);
+        }
+
+        function startApp() {
+            const name = document.getElementById('userName').value;
+            if(name.trim() === "") {
+                alert("Атыңды жаз, ақылды оқушым!");
+                return;
+            }
+            startTimer();
+            nextPage(2);
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+        }
+
+        function check(isCorrect, next) {
+            if(isCorrect) {
+                if(next === 'win') {
+                    alert("ЖЕҢІС! СЕН БАРЛЫҚ МИССИЯНЫ ОРЫНДАДЫҢ! 🏆");
+                    location.reload();
+                } else {
+                    alert("ДҰРЫС! КЕЛЕСІ МИССИЯ! 🚀");
+                    nextPage(next);
+                }
+            } else {
+                alert("ОЙЛАН! ТАҒЫ БІР РЕТ КӨР! 🤖");
+            }
+        }
+    </script>
+</body>
+</html>
